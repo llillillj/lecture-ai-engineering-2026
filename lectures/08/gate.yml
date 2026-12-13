@@ -5,8 +5,7 @@ name: 品質ゲート
 
 on:
   pull_request:
-    branches:
-      - lec08
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # Actions secret が未登録なら空になり、段階1は実行しない
+      # Actions の secret に登録した API キー。登録していなければ空になり、段階1は走らせない
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       PYDANTIC_AI_NO_BANNER: "1"
     steps:
