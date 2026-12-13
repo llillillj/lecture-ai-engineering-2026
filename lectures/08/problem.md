@@ -334,9 +334,9 @@ uv run --with mlflow==3.18.0 python -m app.gate --name ルールを追加
 
 ### 発展の進め方
 
-GitHub Actions の設定ファイルを fork に置き、PR を出すと、GitHub のサーバーでゲートが自動で走るようにします。公開リポジトリ（fork）の Actions は、無料で使えます。
+GitHub Actions の設定ファイルを fork に置き、`lec08` を base にした PR を出すと、GitHub のサーバーでゲートが自動で走るようにします。このゲートは `lec08` 宛ての PR だけで動き、`main` 宛ての PR では動きません。公開リポジトリ（fork）の Actions は、無料で使えます。
 
-1. **設定ファイルを置く**：GitHub の画面で、自分の fork を開き、ブランチを `lec08` に切り替えます。**Add file → Create new file** を押し、ファイル名に `.github/workflows/gate.yml` と入力します。中身に [lectures/08/gate.yml](gate.yml) の内容をすべて貼り付け、**Commit changes** で `lec08` に commit します
+1. **設定ファイルを置く**：GitHub の画面で、自分の fork を開き、ブランチを `lec08` に切り替えます。**Add file → Create new file** を押し、ファイル名に `.github/workflows/gate.yml` と入力します。中身に [lectures/08/gate.yml](gate.yml) の内容を貼り付け、`pull_request` の対象を `lec08` に限定し、`workflow_dispatch` を外してから、**Commit changes** で `lec08` に commit します（共有された雛形は変更せずに残します）
 2. Codespaces で `git pull` を実行し、GitHub の画面で作ったファイルを取り込みます
 3. **Actions が使えるかを確かめる**：fork の **Actions** タブを開きます。表示される画面によって、することが違います
    - 「Get started with GitHub Actions」と表示された場合は、問題なく Actions が動作します。特に対応は必要ありません。この画面のボタンは押さずに、次へ進みます（「set up a workflow yourself」を押すと、main に別の設定ファイルができてしまいます）
